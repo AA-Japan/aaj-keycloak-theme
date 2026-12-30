@@ -16,49 +16,47 @@
   padding: 0;
 }
 
-/* Full-page charcoal gradient with a centred white card */
+/* Side by side: brand panel left, sign-in panel right, both full height */
 .aaj-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Left: flat deep navy with a soft blue lift top-right and a restrained
+   red glow bottom-left; a thin red rule along the top carries the brand */
+.aaj-hero {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pf-v5-global--spacer--lg);
-  min-height: 100vh;
-  padding: var(--pf-v5-global--spacer--2xl) var(--pf-v5-global--spacer--md);
+  justify-content: space-between;
+  gap: var(--pf-v5-global--spacer--2xl);
+  padding: var(--pf-v5-global--spacer--3xl);
   color: #fff;
-  background-color: var(--secondary-500);
+  border-top: 3px solid var(--aaj-red);
+  background-color: var(--hero-base);
   background-image:
-    radial-gradient(at 0% 100%, rgba(216, 39, 27, 0.28) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.06) 0px, transparent 45%),
-    linear-gradient(160deg, var(--secondary-500) 0%, var(--secondary-950) 100%);
+    radial-gradient(at 0% 100%, rgba(216, 39, 27, 0.26) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(58, 130, 185, 0.38) 0px, transparent 60%),
+    linear-gradient(165deg, var(--hero-base) 0%, var(--hero-base-dark) 100%);
 }
 
-/* Pattern over the gradient: dot grid fading out from the corners */
-.aaj-stage::before {
+/* Fine grid lines, fading out from the top-right corner */
+.aaj-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.2px, transparent 1.7px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 60%),
-    radial-gradient(ellipse at 0% 100%, #000 0%, transparent 55%);
-  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 60%),
-    radial-gradient(ellipse at 0% 100%, #000 0%, transparent 55%);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 70%);
   pointer-events: none;
 }
 
-/* Faint diagonal light band */
-.aaj-stage::after {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: linear-gradient(115deg, transparent 45%, rgba(255, 255, 255, 0.05) 50%, transparent 55%);
-  pointer-events: none;
-}
-
-.aaj-stage > * {
+.aaj-hero > * {
   position: relative;
   z-index: 1;
 }
@@ -71,7 +69,7 @@
 
 .aaj-brand__logo {
   display: block;
-  height: 44px;
+  height: 40px;
   width: auto;
 }
 
@@ -80,26 +78,95 @@
   border-left: 1px solid rgba(255, 255, 255, 0.3);
   font-size: var(--pf-v5-global--FontSize--sm);
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.aaj-hero__copy {
+  max-width: 26rem;
+}
+
+.aaj-hero__title {
+  font-size: var(--pf-v5-global--FontSize--3xl);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Short red rule between title and text */
+.aaj-hero__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: var(--pf-v5-global--spacer--md);
+  background-color: var(--aaj-red);
+}
+
+.aaj-hero__text {
+  margin-top: var(--pf-v5-global--spacer--md);
+  font-size: var(--pf-v5-global--FontSize--md);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Right: white panel, form centred, notice pinned to the bottom */
+.aaj-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--pf-v5-global--spacer--xl);
+  color: var(--pf-v5-global--Color--100);
+  background-color: #fff;
+}
+
+/* Language switch: small segmented control in the panel's top-right corner */
+.aaj-lang {
+  align-self: flex-end;
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+  font-size: var(--pf-v5-global--FontSize--xs);
+}
+
+.aaj-lang__item {
+  padding: 4px 12px;
+  border-radius: 2px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--secondary-400);
+  text-decoration: none;
+}
+
+a.aaj-lang__item:hover {
+  color: var(--secondary-500);
+  text-decoration: none;
+}
+
+.aaj-lang__item.is-active {
+  color: #fff;
+  background-color: var(--erp-navy);
 }
 
 .aaj-stage .pf-v5-c-login__main {
   width: 100%;
   max-width: 24rem;
-  margin: 0;
+  margin: auto 0;
   align-self: center;
-  padding: var(--pf-v5-global--spacer--xl);
-  color: var(--pf-v5-global--Color--100);
-  background-color: #fff;
-  border-top: 3px solid var(--aaj-red);
-  border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  padding: var(--pf-v5-global--spacer--xl) 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .aaj-footer {
-  text-align: center;
+  width: 100%;
+  max-width: 24rem;
+  padding-top: var(--pf-v5-global--spacer--md);
+  border-top: 1px solid var(--secondary-100);
   font-size: var(--pf-v5-global--FontSize--xs);
-  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.6;
+  color: var(--secondary-400);
 }
 
 /* Form card */
@@ -124,6 +191,7 @@
 
 .aaj-stage .pf-v5-c-login__main-header .pf-v5-c-title {
   font-size: var(--pf-v5-global--FontSize--2xl);
+  letter-spacing: -0.01em;
 }
 
 /* Remember me / Forgot password on one row */
@@ -144,7 +212,7 @@
 }
 
 .aaj-stage #kc-login {
-  min-height: 40px;
+  min-height: 42px;
   margin-top: var(--pf-v5-global--spacer--sm);
 }
 
@@ -152,19 +220,26 @@
   margin-bottom: var(--pf-v5-global--spacer--md);
 }
 
-/* Mobile: card fills the width, logo smaller */
-@media (max-width: 600px) {
+/* Narrow screens: brand becomes a band above the form */
+@media (max-width: 900px) {
   .aaj-stage {
-    justify-content: flex-start;
-    padding: var(--pf-v5-global--spacer--xl) var(--pf-v5-global--spacer--md);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .aaj-hero {
+    padding: var(--pf-v5-global--spacer--lg);
+  }
+
+  .aaj-hero__copy {
+    display: none;
   }
 
   .aaj-brand__logo {
     height: 36px;
   }
 
-  .aaj-stage .pf-v5-c-login__main {
-    max-width: none;
+  .aaj-panel {
     padding: var(--pf-v5-global--spacer--lg);
   }
 }

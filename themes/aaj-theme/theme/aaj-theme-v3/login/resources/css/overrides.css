@@ -1,5 +1,6 @@
 :root {
-  --root-font-family: "Inter", Helvetica, Arial, sans-serif;
+  /* Inter has no Japanese glyphs; fall through to the system Japanese fonts */
+  --root-font-family: "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", Helvetica, Arial, sans-serif;
 
   /* AA Japan brand: red accent, charcoal primary (erp-react secondary scale) */
   --aaj-red: #d8271b;
@@ -7,6 +8,11 @@
   /* erp-react header navy (primary-900/950) for the primary button */
   --erp-navy: #20425a;
   --erp-navy-dark: #162a3b;
+  /* Brand panel base: darker than the header navy so red and blue glows read */
+  --hero-base: #173247;
+  --hero-base-dark: #0b1722;
+  /* Links and focus use the ERP blue; red stays for the brand mark and errors */
+  --link-blue: #1d5f8c;
   --secondary-100: #e7e7e7;
   --secondary-500: #30302e; /* AAJ Dark Gray */
   --secondary-800: #1e1e1d;
@@ -25,8 +31,8 @@
   --pf-v5-global--primary-color--100: var(--secondary-500);
   --pf-v5-global--primary-color--200: var(--secondary-900);
   --pf-v5-global--primary-color--dark-100: var(--secondary-900);
-  --pf-v5-global--link--Color: var(--aaj-red);
-  --pf-v5-global--link--Color--hover: var(--aaj-red-dark);
+  --pf-v5-global--link--Color: var(--link-blue);
+  --pf-v5-global--link--Color--hover: var(--erp-navy-dark);
   --pf-v5-global--active-color--100: var(--secondary-500);
 
   --pf-v5-global--BorderRadius--sm: var(--radius);
@@ -67,7 +73,7 @@
   --pf-v5-c-form-control--after--BorderBottomWidth: 0;
   --pf-v5-c-form-control--focus--after--BorderBottomWidth: 0;
   border-radius: var(--radius);
-  min-height: 38px;
+  min-height: 40px;
 }
 
 .pf-v5-c-form-control::before {
@@ -82,11 +88,11 @@
 }
 
 .pf-v5-c-form-control:focus-within {
-  --pf-v5-c-form-control--before--BorderTopColor: var(--secondary-500);
-  --pf-v5-c-form-control--before--BorderRightColor: var(--secondary-500);
-  --pf-v5-c-form-control--before--BorderBottomColor: var(--secondary-500);
-  --pf-v5-c-form-control--before--BorderLeftColor: var(--secondary-500);
-  box-shadow: 0 0 0 3px var(--secondary-100);
+  --pf-v5-c-form-control--before--BorderTopColor: var(--link-blue);
+  --pf-v5-c-form-control--before--BorderRightColor: var(--link-blue);
+  --pf-v5-c-form-control--before--BorderBottomColor: var(--link-blue);
+  --pf-v5-c-form-control--before--BorderLeftColor: var(--link-blue);
+  box-shadow: 0 0 0 3px rgba(29, 95, 140, 0.18);
 }
 
 .pf-v5-c-form-control.pf-m-error {
@@ -115,6 +121,7 @@
 }
 
 .pf-v5-c-form__label {
+  font-size: 13px;
   font-weight: 600;
   color: var(--secondary-500);
   padding-bottom: var(--pf-v5-global--spacer--xs);
@@ -124,8 +131,13 @@
   outline: none;
 }
 
-.pf-v5-c-check__input {
-  accent-color: var(--aaj-red);
+.pf-v5-c-check__input,
+input[type="checkbox"] {
+  accent-color: var(--erp-navy);
+}
+
+a {
+  font-weight: 500;
 }
 
 .pf-v5-c-login__main-header {
@@ -139,4 +151,28 @@
 
 .kc-social-links {
   flex-direction: column;
+}
+
+/* Pages inherited from the base theme put the control class on the bare
+   input/select/textarea (no PatternFly wrapper), so draw the border here */
+:is(input, select, textarea).pf-v5-c-form-control {
+  display: block;
+  width: 100%;
+  padding: var(--pf-v5-global--spacer--xs) var(--pf-v5-global--spacer--sm);
+  border: 1px solid var(--input-border);
+  background-color: #fff;
+}
+
+:is(input, select, textarea).pf-v5-c-form-control:hover {
+  border-color: var(--input-border-hover);
+}
+
+:is(input, select, textarea).pf-v5-c-form-control:focus {
+  border-color: var(--link-blue);
+  box-shadow: 0 0 0 3px rgba(29, 95, 140, 0.18);
+  outline: none;
+}
+
+:is(input, select, textarea).pf-v5-c-form-control[aria-invalid="true"] {
+  border-color: var(--pf-v5-global--danger-color--100);
 }
